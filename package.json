@@ -1,0 +1,30 @@
+{
+  "name": "@skirtle/investigating-type-exports",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@microsoft/api-extractor": "^7.56.3",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "dts-bundle-generator": "^9.5.1",
+    "npm-run-all2": "^8.0.4",
+    "rimraf": "^6.1.2",
+    "rollup": "^4.57.1",
+    "rollup-plugin-dts": "^6.3.0",
+    "rollup-plugin-typescript2": "^0.36.0",
+    "tsdown": "^0.20.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "run-s clean build:* roll:*",
+    "build:rollup-plugin-typescript": "rollup --config rollup-plugin-typescript.config.mjs",
+    "build:rollup-plugin-typescript2": "rollup --config rollup-plugin-typescript2.config.mjs",
+    "build:tsdown": "tsdown",
+    "build:tsup": "tsup",
+    "build:tsc": "tsc src/index.ts --declaration --outDir dist/typescript",
+    "roll:api-extractor": "api-extractor run",
+    "roll:dts-bundle-generator": "dts-bundle-generator -o dist/dts-bundle-generator/index.d.ts dist/typescript/index.d.ts",
+    "roll:rollup-plugin-dts": "rollup --config rollup-plugin-dts.config.mjs"
+  }
+}
